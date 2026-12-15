@@ -3,7 +3,8 @@ require "../../spec_helper"
 # A Netbox connection whose name cannot be resolved, as an unreachable host is.
 private class UnresolvableConnection < NetboxClient::Connection
   def request(klass : T.class, **opts) forall T
-    raise Socket::Addrinfo::Error.new(-8, "No address found", "netbox.example.net")
+    raise Socket::Addrinfo::Error.from_os_error(nil, Errno.new(LibC::EAI_NONAME),
+      domain: "netbox.example.net", type: nil, protocol: nil, service: nil)
   end
 end
 
